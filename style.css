@@ -1,0 +1,284 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+/*VARIÁVEIS */
+:root {
+    --branco-principal: #ffffff ;
+    --cinza-secundario: #c0c0c0;
+    --botao-azul: #167bf7;
+    --cor-de-fundo: #00030C;
+    --fonte-principal: "Inter", sans-serif;
+    --botao-azul-efeito: #3d87e2 ;
+}
+
+/*BASE */
+body {
+    background-color: var(--cor-de-fundo);
+    color: var(--branco-principal);
+    font-family: var(--fonte-principal);
+    font-size: 16px;
+    font-weight: 400;
+}
+
+* {
+    margin: 0;
+    padding: 0;   
+}
+
+/*SEÇÃO PRINCIPAL */
+.principal {
+    background-image: url("img/Background.png");
+    background-repeat: no-repeat;
+    background-size: contain;
+    align-items: center;
+    text-align: center;
+}
+
+/*CONTAINERS */
+.container { 
+    height: 100vh;
+    display: grid;
+    grid-template-columns: 50% 50%;
+}
+
+.container__botao {
+    background-color: var(--botao-azul);
+    color: var(--branco-principal);
+    border-radius: 5px;
+    padding: 1em;
+    display: block;
+    text-decoration: none;
+    margin-bottom: 1em;    
+    transition: all 0.3s ease;
+}
+
+.botao__secundario {
+    background-color: transparent;
+    border: 2px solid var(--branco-principal);
+}
+
+.container__aviso {
+    font-size: 12px;
+    color: var(--cinza-secundario);
+}
+
+.container__titulo {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.container__imagem {
+    margin: 1em 0 2em 0;
+}
+
+/*ANIMAÇÃO DE ENTRADA SUAVE */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.container__imagem, 
+.secundario__imagem {
+    animation: fadeIn 1.2s ease forwards;
+    transition: transform 0.6s ease, filter 0.4s ease;
+}
+
+/*EFEITO HOVER NAS IMAGENS */
+.container__imagem:hover, 
+.secundario__imagem:hover {
+    transform: scale(1.05);
+    filter: brightness(1.2);
+}
+
+/*ANIMAÇÃO DE FLUTUAÇÃO CONTÍNUA */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/*CONTEÚDO */
+.container__caixa {
+    margin: 0 6em;
+}
+
+.secundario__imagem {
+    width: 80%;
+    animation: fadeIn 1.2s ease forwards, float 3s ease-in-out infinite;
+}
+
+.secundario {
+    align-items: center;
+    margin: 0 10em;
+}
+
+/*TEXTOS */
+.descricao__titulo {
+    font-weight: 700;
+    font-size: 48px;
+    color: var(--branco-principal);
+    margin-bottom: 0.1em;
+}
+
+.descricao__texto {
+    color: var(--cinza-secundario);
+}
+
+.secundario__botao {
+    display: inline-block;
+    margin-top: 1em;
+}
+
+.container__descricao {
+    padding: 2em;
+}
+
+/*LISTA DE DISPOSITIVOS */
+.dispositivos__lista {
+    display: flex;
+    justify-content: center;
+    list-style-type: none;
+    margin: 5em 0;
+}
+
+.dispositivos {
+    text-align: center;
+    font-family: var(--fonte-principal);    
+}
+
+.dispositivos__titulo {
+   font-size: 48px;
+   color: var(--branco-principal);
+}
+
+.lista__item {
+    font-size: 32px;
+    color: var(--branco-principal);
+}
+
+/*RODAPÉ */
+.rodape__lista {
+    display: flex;
+    list-style-type: none;
+    justify-content: center;
+    margin-top: 1em;
+}
+
+.lista__link a {
+    text-decoration: none;
+    color: var(--branco-principal);
+    margin-left: 1em;
+    transition: all 0.3s ease;
+}
+
+.rodape__texto {
+    margin: 1em 0;
+    color: var(--cinza-secundario);
+    font-size: 14px;
+}
+
+.rodape {
+    text-align: center;
+    margin: 0em 3em;
+}
+
+.rodape__logo {
+    margin-bottom: 2em;
+}
+
+/*EFEITOS HOVER */
+.lista__link a:hover {
+    color: var(--botao-azul);
+    transform: scale(1.1);
+}
+
+.lista__link a:active {
+    color: purple;
+}
+
+.container__botao:hover {
+    background-color: var(--botao-azul-efeito);
+    color: var(--cor-de-fundo);
+    transform: scale(1.05);
+}
+
+/*RESPONSIVIDADE */
+@media (max-width: 1024px) {
+    .container {
+        grid-template-columns: 1fr;
+        text-align: center;
+        height: auto;
+    }
+
+    .container__caixa {
+        margin: 2em;
+    }
+
+    .secundario {
+        margin: 2em;
+        flex-direction: column;
+    }
+
+    .secundario__imagem {
+        width: 90%;
+        margin: 0 auto;
+    }
+
+    .descricao__titulo {
+        font-size: 32px;
+    }
+
+    .descricao__texto {
+        font-size: 16px;
+    }
+
+    .dispositivos__lista {
+        flex-direction: column;
+        gap: 1em;
+    }
+
+    .lista__item {
+        font-size: 24px;
+    }
+
+    .rodape__lista {
+        flex-wrap: wrap;
+        gap: 1em;
+    }
+}
+
+@media (max-width: 600px) {
+    .principal {
+        background-size: cover;
+        background-position: center;
+    }
+
+    .container__titulo {
+        font-size: 22px;
+    }
+
+    .descricao__titulo {
+        font-size: 26px;
+    }
+
+    .container__botao {
+        padding: 0.8em;
+        font-size: 14px;
+    }
+
+    .rodape {
+        margin: 0 1em;
+    }
+
+    .rodape__texto {
+        font-size: 12px;
+    }
+}
